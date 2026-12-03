@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loja de Brinquedos</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 700px; margin: 0 auto; padding: 16px; background: #fffbea; color: #222; }
+    h1 { color: #d6336c; text-align: center; }
+    h2 { color: #1971c2; margin-top: 32px; }
+    table { width: 100%; border-collapse: collapse; background: white; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; overflow-wrap: anywhere; }
+    th { background: #ffe066; }
+    form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    input, button { padding: 8px; font-size: 1rem; }
+    input { flex: 1; min-width: 120px; }
+    button { background: #1971c2; color: white; border: 0; border-radius: 4px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>🧸 Loja de Brinquedos</h1>
+
+  <h2>Estoque</h2>
+  <table>
+    <thead><tr><th>Brinquedo</th><th>Preço (R$)</th><th>Quantidade</th></tr></thead>
+    <tbody id="estoque"></tbody>
+  </table>
+  <form id="form-brinquedo">
+    <input name="nome" placeholder="Brinquedo" required>
+    <input name="preco" type="number" step="0.01" placeholder="Preço" required>
+    <input name="quantidade" type="number" placeholder="Quantidade" required>
+    <button>Adicionar brinquedo</button>
+  </form>
+
+  <h2>Clientes</h2>
+  <table>
+    <thead><tr><th>Nome</th><th>E-mail</th></tr></thead>
+    <tbody id="clientes"></tbody>
+  </table>
+  <form id="form-cliente">
+    <input name="nome" placeholder="Nome" required>
+    <input name="email" placeholder="E-mail" required>
+    <button>Adicionar cliente</button>
+  </form>
+
+  <p><small>Os itens adicionados somem ao recarregar a página.</small></p>
+
+  <script>
+    const brinquedos = [
+      ["Bola", 25, 10],
+      ["Boneca", 59.9, 5],
+      ["Carrinho", 19.9, 15],
+      ["Quebra-cabeça", 34.5, 8]
+    ];
+
+    const clientes = [
+      ["Ana Exemplo", "ana@example.com"],
+      ["Bruno Exemplo", "bruno@example.com"],
+      ["Carla Exemplo", "carla@example.com"]
+    ];
+
+    function adicionarLinha(idTabela, valores) {
+      const linha = document.getElementById(idTabela).insertRow();
+      valores.forEach(valor => linha.insertCell().textContent = valor);
+    }
+
+    function adicionarBrinquedo([nome, preco, quantidade]) {
+      adicionarLinha("estoque", [nome, Number(preco).toFixed(2), quantidade]);
+    }
+
+    brinquedos.forEach(adicionarBrinquedo);
+    clientes.forEach(cliente => adicionarLinha("clientes", cliente));
+
+    document.getElementById("form-brinquedo").addEventListener("submit", evento => {
+      evento.preventDefault();
+      const campos = evento.target.elements;
+      adicionarBrinquedo([campos.nome.value, campos.preco.value, campos.quantidade.value]);
+      evento.target.reset();
+    });
+
+    document.getElementById("form-cliente").addEventListener("submit", evento => {
+      evento.preventDefault();
+      const campos = evento.target.elements;
+      // elements.nome e elements.email são os campos do formulário
+      adicionarLinha("clientes", [campos.nome.value, campos.email.value]);
+      evento.target.reset();
+    });
+  </script>
+</body>
+</html>
